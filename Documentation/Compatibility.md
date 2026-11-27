@@ -1,0 +1,12 @@
+# Compatibility
+
+| OS | Wired Flow 2 status | Evidence |
+| --- | --- | --- |
+| Mac OS 9 | Working | User report |
+| Mac OS X 10.1 Puma | No usable input | User report |
+| Mac OS X 10.2 Jaguar | Enumerates, no usable input | User report |
+| Mac OS X 10.3 Panther | Unknown | Pending |
+| Mac OS X 10.4 Tiger | Working | User report |
+| Mac OS X 10.5 Leopard | Unknown | Pending |
+
+For an approved candidate, record driver attachment, key-down and key-up, modifiers including Command and Option, function keys, simultaneous keys, German layout, reconnect, cold boot, restart, sleep/wake where available, and regression results for the Apple keyboard and USB mouse. Record the OS build, driver build, keyboard firmware and connection topology with results. Actual key input is required before marking a build functional.

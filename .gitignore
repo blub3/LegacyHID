@@ -1,0 +1,7 @@
+/Diagnostics/*/*
+!/Diagnostics/*/.gitkeep
+!/Diagnostics/*/README.md
+/Upstream/checkouts/
+/Build/
+/Releases/*.kext
+.DS_Store
