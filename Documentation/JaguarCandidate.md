@@ -36,3 +36,9 @@ The proposed first test leaves system extension directories and caches untouched
 ## Jaguar linker preflight
 
 The 0.1.0 attempt produced no loaded service. In a Jaguar no-load link at a test address beyond the PowerPC direct-branch range, the linker reported relocation overflows. Build 0.1.1 enables long-branch relocations. The Leopard build tools emitted JBSR relocation warnings, but Jaguar's own no-load linker resolved the same test placement and wrote the symbol image with valid module start and stop addresses. The preflight used `-n` and did not run the extension. Actual privileged load and matching remain pending.
+
+## Candidate withdrawn
+
+Version 0.1.1 panics in the C++ module start wrapper before device matching. The Leopard G5's relocatable link converts a far-call relocation into a recursive self-call. Candidate 0.1.0 also failed to load. Neither build is suitable for another load attempt. See the [post-recovery diagnosis](../Diagnostics/Jaguar/README.md#temporary-kext-load-and-recovery).
+
+A replacement build must preserve the Jaguar far-call relocation through the final build stage. Options include a Jaguar-era relocatable linker or a single compilation unit that avoids the intermediate relocatable link. Before requesting another load, compare the compiler object, final object, and Jaguar no-load linked image, checking the resolved branch targets in the startup, teardown, and driver paths. The previous plist, undefined-symbol, and no-load link checks alone missed this defect.

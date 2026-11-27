@@ -2,7 +2,7 @@
 
 Investigate wired USB input from the Lofree Flow 2 on early PowerPC Mac OS X. Jaguar is the first target.
 
-The first Jaguar build is a standalone interface 2 keyboard extension. It passed offline validation against the Cube’s Jaguar binaries. Hardware loading and input verification are pending.
+The standalone Jaguar interface 2 keyboard extension is under development. The first temporary load reached module startup and exposed a linker defect. The candidate has been withdrawn and the Cube recovered.
 
 - [Source releases](Upstream/README.md)
 - [Pre-implementation report](Documentation/RootCauseAnalysis.md)
