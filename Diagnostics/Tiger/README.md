@@ -25,4 +25,4 @@ The companion [capture helper](../../Scripts/capture-hid-elements.c) was compile
 
 The queues on interfaces 0 and 2 both started. With the Flow 2, the A, S and D taps, Left Shift+A and the three-key chord produced press and release events on interface 2, report ID 6, keyboard usage page `0x07`. F1 without Fn produced consumer-page usage `0x70` on interface 2, report ID 4. Interface 0 produced zero events for the tested keys during this sequence. The recorded events are decoded HID values. The timestamps and ordering among changes in one hardware report, the report descriptor bytes, and raw USB transfers were outside this capture.
 
-This helper depends on Tiger-era IOHIDLib and is unsuitable for observing Jaguar 10.2's AppleUSBKeyboard interface directly.
+The original Tiger build used its newer IOHIDLib API. The [Jaguar adaptation](../Jaguar/README.md#controlled-keypress-capture) uses the base API and observes the generic HID interface. It cannot observe Jaguar’s AppleUSBKeyboard interface directly.

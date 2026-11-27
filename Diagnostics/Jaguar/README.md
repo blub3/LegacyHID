@@ -13,3 +13,9 @@ The Flow 2 enumerated as VID `0x388d`, PID `0x0023`, `bcdDevice=0x0002`, with on
 Interface 0 showed alternate setting 0 and one endpoint. Its endpoint descriptor and report bytes were unavailable from this registry capture. Recent logs showed generic HID startup for the device. They supplied no key report bytes or associated transfer failures.
 
 Loaded IOUSBFamily, AppleUSBComposite, AppleUSBKeyboard, and IOUSBHIDDriver were version 1.9. IOHIDFamily was 1.2. The AppleUSBKeyboard plug-in binary was a PPC Mach-O object. Its bundle declares IOHIDSystem 1.0 and IOUSBFamily 1.8.4 minimum dependencies. This attached-state capture did not include a controlled keypress, a disconnected baseline, or a USB trace.
+
+## Controlled keypress capture
+
+The [capture helper](../../Scripts/capture-hid-elements.c) was built on the G5 with GCC 4.0.1, the 10.3.9 SDK, and a 10.2 deployment target. It uses the base IOHIDLib interface and subscribes to selected elements from the Flow 2’s generic HID service, without seizing the device.
+
+Jaguar delivered parsed press and release events on interface 2 for A, S, D, Left Shift+A, and the A+S+D chord. It also delivered consumer-page usage `0x70` for F1 without Fn. The chord showed all three letters down before the first release. This queue could not inspect the AppleUSBKeyboard service on interface 0. Jaguar did not publish the report ID on these element properties, so the helper logged it as unknown. The capture did not read raw USB frames or verify insertion into a foreground text document.

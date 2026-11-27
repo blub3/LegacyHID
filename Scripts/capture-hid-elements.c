@@ -17,7 +17,7 @@ struct element {
 };
 
 struct stream {
-    IOHIDDeviceInterface122 **device;
+    IOHIDDeviceInterface **device;
     IOHIDQueueInterface **queue;
     struct element elements[MAX_ELEMENTS];
     unsigned count;
@@ -55,16 +55,47 @@ static int interface_number(io_service_t service)
     return index;
 }
 
+static void add_elements(struct stream *s, CFArrayRef elements)
+{
+    CFIndex i;
+    for (i = 0; i < CFArrayGetCount(elements) && s->count < MAX_ELEMENTS; ++i) {
+        CFDictionaryRef item = CFArrayGetValueAtIndex(elements, i);
+        CFTypeRef children = CFDictionaryGetValue(item, CFSTR("Elements"));
+        int type = number(item, CFSTR("Type"));
+        int cookie = number(item, CFSTR("ElementCookie"));
+        int page = number(item, CFSTR("UsagePage"));
+        int usage = number(item, CFSTR("Usage"));
+        struct element *element;
+        int keyboard_key = page == 7 &&
+            (usage == 4 || usage == 7 || usage == 22 || usage == 58 || usage == 225);
+        int consumer_key = page == 12 && usage == 0x70;
+
+        if (children && CFGetTypeID(children) == CFArrayGetTypeID())
+            add_elements(s, children);
+        if (s->count == MAX_ELEMENTS)
+            break;
+        element = &s->elements[s->count];
+        if (type < 1 || type > 4 || cookie < 0 || (!keyboard_key && !consumer_key))
+            continue;
+        element->cookie = (IOHIDElementCookie)(uintptr_t)cookie;
+        element->page = page;
+        element->usage = usage;
+        element->report = number(item, CFSTR("ReportID"));
+        if (!(*s->queue)->addElement(s->queue, element->cookie, 0))
+            ++s->count;
+    }
+}
+
 static int start(io_service_t service, struct stream *s)
 {
     IOCFPlugInInterface **plugin = NULL;
     CFArrayRef elements = NULL;
     SInt32 score;
-    CFIndex i;
+    CFMutableDictionaryRef props;
     if (IOCreatePlugInInterfaceForService(service, kIOHIDDeviceUserClientTypeID,
         kIOCFPlugInInterfaceID, &plugin, &score))
         return 0;
-    (*plugin)->QueryInterface(plugin, CFUUIDGetUUIDBytes(kIOHIDDeviceInterfaceID122),
+    (*plugin)->QueryInterface(plugin, CFUUIDGetUUIDBytes(kIOHIDDeviceInterfaceID),
                               (LPVOID *)&s->device);
     IODestroyPlugInInterface(plugin);
     if (!s->device || (*s->device)->open(s->device, 0))
@@ -74,25 +105,12 @@ static int start(io_service_t service, struct stream *s)
     if (!s->queue || (*s->queue)->create(s->queue, 0, 1024))
         return 0;
 
-    if ((*s->device)->copyMatchingElements(s->device, NULL, &elements) || !elements)
+    if (IORegistryEntryCreateCFProperties(service, &props, kCFAllocatorDefault, 0))
         return 0;
-    for (i = 0; i < CFArrayGetCount(elements) && s->count < MAX_ELEMENTS; ++i) {
-        CFDictionaryRef item = CFArrayGetValueAtIndex(elements, i);
-        int type = number(item, CFSTR("Type"));
-        int cookie = number(item, CFSTR("ElementCookie"));
-        int page = number(item, CFSTR("UsagePage"));
-        int usage = number(item, CFSTR("Usage"));
-        struct element *element = &s->elements[s->count];
-        if (type < 1 || type > 4 || cookie < 0 || ((page != 7 || (usage != 4 && usage != 7 && usage != 22 && usage != 58 && usage != 225)) && page != 12))
-            continue;
-        element->cookie = (IOHIDElementCookie)(uintptr_t)cookie;
-        element->page = page;
-        element->usage = usage;
-        element->report = number(item, CFSTR("ReportID"));
-        if (!(*s->queue)->addElement(s->queue, element->cookie, 0))
-            ++s->count;
-    }
-    CFRelease(elements);
+    elements = CFDictionaryGetValue(props, CFSTR("Elements"));
+    if (elements && CFGetTypeID(elements) == CFArrayGetTypeID())
+        add_elements(s, elements);
+    CFRelease(props);
     return s->count && !(*s->queue)->start(s->queue);
 }
 
