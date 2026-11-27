@@ -1,5 +1,13 @@
 # Pre-implementation technical report
 
+## Same-port Tiger comparison
+
+Tiger 10.4.11 build 8S165 attaches its descriptor-aware IOUSBHIDDriver to the boot keyboard interface. It publishes an eight-byte maximum input report and only report ID 0 in the parsed elements. This weakens the specific theory that interface 0 sends report-ID-prefixed or oversized report-protocol frames. Eight bytes alone do not establish the field layout or what the device sent under Jaguar. Tiger's source requests report protocol on boot-capable interfaces. The registry cannot establish whether the request succeeded or whether it changed the format. [Tiger capture](../Diagnostics/Tiger/README.md) · [Tiger USB HID startup](https://github.com/apple-oss-distributions/IOUSBFamily/blob/IOUSBFamily-281.4.1/IOUSBHIDDriver/Classes/IOUSBHIDDriver.cpp#L269)
+
+Tiger also publishes a keyboard service under interface 2 alongside pointing. Jaguar binds its generic HID driver to interface 2 but shows no equivalent keyboard service there. In the matching Jaguar IOHIDFamily-33 source, generic IOHIDDevice's default behavior helper creates a pointing nub for the Mouse personality and has no keyboard path. A matching-only redirect of interface 0 to Jaguar's generic driver therefore cannot be assumed to reproduce Tiger's input path. [Jaguar IOHIDDevice source](https://github.com/apple-oss-distributions/IOHIDFamily/blob/IOHIDFamily-33/IOHIDFamily/IOHIDDevice.cpp#L81)
+
+The deciding test is to correlate physical key-down and key-up with interrupt-IN traffic per interface under both releases. Start with plain letters and modifiers, then test function/media keys and a multi-key chord. Collect the descriptors and the control requests at attachment so the endpoint and protocol can be identified. If normal keys use interface 0, compare Jaguar's received bytes and transfer status against its boot decoder. If the keys arrive primarily on interface 2, investigate a scoped keyboard event path for that interface. Neither observation is established by the registry snapshots.
+
 ## Jaguar capture changes the driver under investigation
 
 On the actual Cube, Jaguar 10.2 build 6C115 configures the Flow 2 (`0x388d:0x0023`) and attaches AppleUSBKeyboard to interface 0, a boot-subclass keyboard interface. The generic IOUSBHIDDriver attaches to interfaces 1 and 2. This evidence moves the investigation downstream of enumeration and initial keyboard matching. See the [Jaguar capture summary](../Diagnostics/Jaguar/README.md).
