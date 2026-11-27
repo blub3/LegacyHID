@@ -11,7 +11,7 @@ Obtain the following unmodified archives on a modern workstation and stage them 
 - [IOHIDFamily-33](https://github.com/apple-oss-distributions/IOHIDFamily/tree/IOHIDFamily-33)
 - [XNU-344](https://github.com/apple-oss-distributions/xnu/tree/xnu-344)
 
-Run from the repository root on the G5. The build uses Jaguar's IOKit, libkern, IOHIDFamily and IOHIDSystem source headers and XNU's original C++ module wrappers. Generated Mach headers and other fallback declarations come from the installed 10.3.9 SDK. Apple GCC 3.3 builds static KEXT objects for 32-bit PPC with a 750 instruction baseline and AltiVec disabled.
+Run from the repository root on the G5. The build uses Jaguar's IOKit, libkern, IOHIDFamily and IOHIDSystem source headers and local wrappers for Jaguar’s C++ runtime entry points. The candidate is emitted as one object without an intermediate relocatable link. Generated Mach headers and other fallback declarations come from the installed 10.3.9 SDK. Apple GCC 3.3 builds static KEXT objects for 32-bit PPC with a 750 instruction baseline and AltiVec disabled.
 
 ```sh
 XNUROOT=xnu-xnu-344 Scripts/build-jaguar.sh IOHIDFamily-IOHIDFamily-33 Build/Jaguar
@@ -25,7 +25,7 @@ Collect read-only copies of `/mach_kernel`, `/System/Library/Extensions/IOHIDFam
 Scripts/validate-jaguar.sh Build/Jaguar/Flow2Keyboard.kext /path/to/jaguar-reference
 ```
 
-On 6C115, the validator confirmed the plist, PPC/ALL Mach-O object, Jaguar constructor and destructor sections, module info symbol, and all 387 undefined symbols against the copied kernel and HID binaries. Offline checks do not run the Jaguar loader. The reference binaries stay private.
+On 6C115, the validator confirmed the plist, PPC/ALL Mach-O object, Jaguar constructor and destructor sections, module info symbol, and all 389 undefined symbols in 0.1.2 against the copied kernel and HID binaries. Offline checks do not run the Jaguar loader. The reference binaries stay private.
 
 ## First hardware test
 
@@ -42,3 +42,13 @@ The 0.1.0 attempt produced no loaded service. In a Jaguar no-load link at a test
 Version 0.1.1 panics in the C++ module start wrapper before device matching. The Leopard G5's relocatable link converts a far-call relocation into a recursive self-call. Candidate 0.1.0 also failed to load. Neither build is suitable for another load attempt. See the [post-recovery diagnosis](../Diagnostics/Jaguar/README.md#temporary-kext-load-and-recovery).
 
 A replacement build must preserve the Jaguar far-call relocation through the final build stage. Options include a Jaguar-era relocatable linker or a single compilation unit that avoids the intermediate relocatable link. Before requesting another load, compare the compiler object, final object, and Jaguar no-load linked image, checking the resolved branch targets in the startup, teardown, and driver paths. The previous plist, undefined-symbol, and no-load link checks alone missed this defect.
+
+## Replacement candidate 0.1.2
+
+The G5 build preserves the compiler's PowerPC JBSR relocations by compiling the driver, module metadata and startup/teardown wrappers as one object. Jaguar 6C115 generated no-load symbol images at the prior panic base `0x1b223000` and at a distant placement `0x20000000`. The [branch verifier](../Scripts/verify-jaguar-branches.py) checks the object's text branch relocations against the disassembly of each Jaguar-linked image, looking through far-call stubs and comparing against the actual kernel and HID dependency symbols.
+
+All 45 relocated branch targets resolved as expected in both images. At the prior panic base the startup branch goes from `0x1b224e20` through its trampoline at `0x1b224e34` to `OSRuntimeInitializeCPP` at `0x00251c50`. The stop branch goes from `0x1b224e50` through `0x1b224e64` to `OSRuntimeFinalizeCPP` at `0x00251bcc`. A regression check redirected the startup call to its own entry and the verifier rejected the modified disassembly.
+
+To rerun verification, collect G5 `otool -rv` and `otool -tv` output for the candidate as `object.reloc` and `object.text`. Collect `nm -g` output for Jaguar's `/mach` as `kernel.symbols`. For each placement, disassemble the candidate's Jaguar `kextload -n -s` symbol image with `otool -tv` to `<placement>.text` and write `nm -g` output for its IOHIDFamily and IOHIDSystem symbol images to `<placement>.symbols`. Run the verifier on a workstation with Python 3.8 or later.
+
+The build was copied to a user-owned preflight directory. The no-load run could link but did not execute the KEXT or initiate matching. SSH confirmed the extension absent from kextstat after both checks. Hardware load and keyboard output remain unverified.
