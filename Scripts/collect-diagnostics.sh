@@ -17,7 +17,8 @@ section()
     fi
 }
 
-version=$(sw_vers -productVersion) || exit 1
+os_info=$(sw_vers) || exit 1
+version=$(printf '%s\n' "$os_info" | awk '$1 == "ProductVersion:" { print $2 }')
 case "$version" in
     10.1|10.1.*|10.2|10.2.*|10.3|10.3.*|10.4|10.4.*|10.5|10.5.*) ;;
     *) printf 'Unsupported capture host: %s\n' "$version" >&2; exit 1 ;;
@@ -41,7 +42,7 @@ for path in /Developer/SDKs/* /Developer/Applications/Xcode.app /Developer/Appli
     [ -e "$path" ] && ls -ld "$path"
 done
 section 'Loaded kernel extensions and dependency indices' kextstat
-for bundle in /System/Library/Extensions/IOUSBFamily.kext /System/Library/Extensions/IOHIDFamily.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/*HID*.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/*Composite*.kext; do
+for bundle in /System/Library/Extensions/IOUSBFamily.kext /System/Library/Extensions/IOHIDFamily.kext /System/Library/Extensions/AppleUSBKeyboard.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/AppleUSBKeyboard.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/*HID*.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/*Composite*.kext; do
     for info in "$bundle/Contents/Info.plist" "$bundle/Info.plist"; do
         [ -f "$info" ] || continue
         section "$info" cat "$info"
