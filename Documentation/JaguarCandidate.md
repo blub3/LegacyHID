@@ -1,0 +1,34 @@
+# Jaguar interface 2 candidate
+
+The standalone Flow2Keyboard KEXT attaches a keyboard service to the stock IOUSBHIDDriver on the Flow 2. IOKit checks the VID and PID. The driver also checks the USB parent for VID `0x388d`, PID `0x0023` and interface number 2 before subscribing. It uses Jaguar's existing HID input queue for one-bit keyboard-page elements and dispatches changes through IOHIKeyboard with the AppleUSBKeyboard ADB keymap. It does not change USB configuration, send HID protocol requests, or replace an Apple extension. The stock driver remains responsible for reading and parsing reports. Each ADB key tracks how many physical elements are down, since Jaguar's Apple mapping aliases the left and right modifiers.
+
+This first candidate covers keyboard-page input. Consumer-page events such as the observed F1-without-Fn brightness usage are outside the candidate. German layout, duplicate events, reconnect and sleep/wake remain unverified. It has never been loaded. A clean offline symbol check does not establish kext linker or runtime compatibility.
+
+## Rebuild
+
+Obtain the following unmodified archives on a modern workstation and stage them on the G5 alongside the LegacyHID source. The G5's system curl cannot negotiate TLS with the GitHub archive host.
+
+- [IOHIDFamily-33](https://github.com/apple-oss-distributions/IOHIDFamily/tree/IOHIDFamily-33)
+- [XNU-344](https://github.com/apple-oss-distributions/xnu/tree/xnu-344)
+
+Run from the repository root on the G5. The build uses Jaguar's IOKit, libkern, IOHIDFamily and IOHIDSystem source headers and XNU's original C++ module wrappers. Generated Mach headers and other fallback declarations come from the installed 10.3.9 SDK. Apple GCC 3.3 builds static KEXT objects for 32-bit PPC with a 750 instruction baseline and AltiVec disabled.
+
+```sh
+XNUROOT=xnu-xnu-344 Scripts/build-jaguar.sh IOHIDFamily-IOHIDFamily-33 Build/Jaguar
+```
+
+Set `LEGACYHID_DEBUG=1` for an attachment message with the subscription count. The extension does not log keystrokes.
+
+Collect read-only copies of `/mach_kernel`, `/System/Library/Extensions/IOHIDFamily.kext` and `/System/Library/Extensions/IOHIDSystem.kext` from the exact Jaguar build in a private directory, preserving the relative paths. On the G5, run:
+
+```sh
+Scripts/validate-jaguar.sh Build/Jaguar/Flow2Keyboard.kext /path/to/jaguar-reference
+```
+
+On 6C115, the validator confirmed the plist, PPC/ALL Mach-O object, Jaguar constructor and destructor sections, module info symbol, and all 387 undefined symbols against the copied kernel and HID binaries. Offline checks do not run the Jaguar loader. The reference binaries stay private.
+
+## First hardware test
+
+Wait for approval before staging or loading the KEXT on the Cube. Use a temporary load from a staging directory, with a known-good keyboard connected and SSH open. Verify the alternate boot path first. Replug the Flow 2 if a match needs to be triggered, then check for a Flow2Keyboard service under interface 2 and confirm real text input, key release, modifiers and a three-key chord. Check the stock Apple keyboard and mouse and check for duplicate Flow 2 events.
+
+The proposed first test leaves system extension directories and caches untouched. If an unload is needed, disconnect the Flow 2 first and check that its service detached. A reboot to the original configuration clears a temporary load if an unload fails. Request approval for that reboot. See [recovery](Recovery.md).
