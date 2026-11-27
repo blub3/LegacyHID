@@ -32,3 +32,7 @@ On 6C115, the validator confirmed the plist, PPC/ALL Mach-O object, Jaguar const
 Wait for approval before staging or loading the KEXT on the Cube. Use a temporary load from a staging directory, with a known-good keyboard connected and SSH open. Verify the alternate boot path first. Replug the Flow 2 if a match needs to be triggered, then check for a Flow2Keyboard service under interface 2 and confirm real text input, key release, modifiers and a three-key chord. Check the stock Apple keyboard and mouse and check for duplicate Flow 2 events.
 
 The proposed first test leaves system extension directories and caches untouched. If an unload is needed, disconnect the Flow 2 first and check that its service detached. A reboot to the original configuration clears a temporary load if an unload fails. Request approval for that reboot. See [recovery](Recovery.md).
+
+## Jaguar linker preflight
+
+The 0.1.0 attempt produced no loaded service. In a Jaguar no-load link at a test address beyond the PowerPC direct-branch range, the linker reported relocation overflows. Build 0.1.1 enables long-branch relocations. The Leopard build tools emitted JBSR relocation warnings, but Jaguar's own no-load linker resolved the same test placement and wrote the symbol image with valid module start and stop addresses. The preflight used `-n` and did not run the extension. Actual privileged load and matching remain pending.
