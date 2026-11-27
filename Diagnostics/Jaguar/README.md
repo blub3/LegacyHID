@@ -31,3 +31,5 @@ The G5's cplus_start.o originally branches to a far-call trampoline and carries 
 ## Candidate 0.1.2 startup with Flow 2 disconnected
 
 Jaguar 6C115 loaded and started Flow2Keyboard 0.1.2 from a temporary directory. The loader submitted its matching personality, kextstat listed the module and its two HID dependencies, and SSH remained responsive. The Flow 2 was absent from the USB registry for this startup check. This verifies module initialization only. Attachment and input require the subsequent reconnect test.
+
+On reconnect, the Flow 2 enumerated and Jaguar stayed responsive, with 0.1.2 still listed in kextstat. Interface 2 showed IOUSBHIDDriver and its stock child service. No Flow2Keyboard service appeared. The key test was held because attachment was not verified.
