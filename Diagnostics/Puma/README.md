@@ -45,3 +45,4 @@ In TextEdit, the tester observed `asd` from A, S and D, and `A` from Left Shift+
 ## Extended temporary 0.1.0 tests
 
 - **Command passed.** On Puma 5G64 with temporary 0.1.0 attached to interface 2, the tester used the Flow 2 in TextEdit. Command+A selected the line, and Command+C and Command+V produced two lines of `command test`.
+- **Option passed.** In TextEdit on the Flow 2, Option+Left moved to the start of `three`, then `two`. After Option was released, Left moved the cursor one character.
