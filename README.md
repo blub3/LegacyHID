@@ -1,13 +1,28 @@
 # LegacyHID
 
-Investigate wired USB input from the Lofree Flow 2 on early PowerPC Mac OS X. Jaguar is the first target.
+LegacyHID adds wired USB keyboard support for the Lofree Flow 2 on early PowerPC Mac OS X. It preserves Apple's USB HID transport and adds a keyboard service for interface 2 of device `388d:0023`, where both operating systems already decode the keyboard reports.
 
-The standalone Jaguar interface 2 keyboard extension is under development. The first temporary load reached module startup and exposed a linker defect. The Cube recovered, and the replacement candidate passed resolved-branch verification in Jaguar’s no-load images. A temporary 0.1.3 load passed basic keyboard input testing on Jaguar build 6C115.
+## Tested builds
 
-- [Source releases](Upstream/README.md)
-- [Pre-implementation report](Documentation/RootCauseAnalysis.md)
-- [Diagnostics workflow](Diagnostics/README.md)
-- [Build environment](Documentation/BuildEnvironment.md)
-- [Compatibility and test matrix](Documentation/Compatibility.md)
-- [Deployment and recovery](Documentation/Recovery.md)
-- [Jaguar build and test candidate](Documentation/JaguarCandidate.md)
+| System | LegacyHID build | Hardware validation |
+| --- | --- | --- |
+| Mac OS X 10.2 Jaguar, build `6C115` | Jaguar `0.1.3` | Power Mac G4 Cube. Installed startup, basic typing, and automatic reload after disconnect passed. |
+| Mac OS X 10.1 Puma, build `5G64` | Puma `0.1.0` | Power Mac G4 Cube. Installed startup, automatic attachment, and basic typing passed. |
+
+Temporary tests on both systems also covered Shift and key chords, Command, Option, the German layout, and unplug/reconnect. The tested function keys produced Terminal escape sequences with Fn held. This driver handles keyboard-page input. Consumer controls, sleep/wake, and other OS builds remain unverified. See the [compatibility matrix](Documentation/Compatibility.md) for test records.
+
+## Install and recover
+
+Use the release archive for your exact OS build. Before installing, keep a known-good wired Apple keyboard available, verify an alternate boot volume can mount the target partition read/write, and back up the target's extension cache. The standalone KEXT goes in the target system's `/System/Library/Extensions` directory. Apple extensions remain in place.
+
+Follow the [Jaguar installation and rollback guide](Documentation/JaguarPermanentInstall.md) or the [Puma installation and rollback guide](Documentation/PumaPermanentInstall.md). Those guides record the Cube's partition layout and test procedure. The accompanying install scripts are specific to that Cube and its verified backups.
+
+## Source and verification
+
+- [Release archives and checksums](Documentation/Releases.md)
+- [Jaguar build and validation](Documentation/JaguarCandidate.md)
+- [Puma build and validation](Documentation/PumaCandidate.md)
+- [Diagnosis and driver architecture](Documentation/RootCauseAnalysis.md)
+- [Apple source releases and license notices](Upstream/README.md)
+
+Original LegacyHID files are covered by the [MIT license](LICENSE). The Apple-derived keymap retains its original notices and [APSL 1.2 terms](Upstream/Licenses/APSL-1.2.txt).

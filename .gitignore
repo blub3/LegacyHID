@@ -5,3 +5,5 @@
 /Build/
 /Releases/*.kext
 .DS_Store
+/Releases/*.tar.gz
+/Releases/SHA256SUMS
