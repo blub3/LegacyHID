@@ -1,6 +1,6 @@
 # Permanent LegacyHID Puma 0.1.0 installation
 
-**Status: installed and verified on disk. First boot after installation is pending.** The Cube runs Puma 10.1 build 5G64 from `/dev/disk0s12`, volume **Mac OS X 10.1**. The temporary load ended during the Tiger recovery rehearsal. The permanent destination is `/System/Library/Extensions/Flow2Keyboard.kext`. Jaguar is on disk0s13 and is outside this procedure.
+**Status: installed. First boot, automatic attachment and basic typing passed.** The Cube runs Puma 10.1 build 5G64 from `/dev/disk0s12`, volume **Mac OS X 10.1**. The temporary load ended during the Tiger recovery rehearsal. The permanent destination is `/System/Library/Extensions/Flow2Keyboard.kext`. Jaguar is on disk0s13 and is outside this procedure.
 
 Use the tested PPC build, bundle ID `org.legacyhid.Flow2KeyboardPuma`. The file MD5s are:
 
@@ -67,6 +67,6 @@ On 29 November 2026, SSH verified the installed 0.1.0 bundle on Puma 5G64, disk0
 
 ## First boot after installation
 
-Puma 5G64 booted from disk0s12 with the Flow 2 unplugged. The tester confirmed the Apple keyboard works. After Remote Login was restarted, SSH verified the installed executable and plist still matched 0.1.0, the Apple keyboard was present, and the I/O catalogue contained the LegacyHID Puma personality. The observed Extensions.mkext was zero bytes, so a populated rebuilt cache was not verified. Puma nevertheless booted and registered the installed personality. Demand loading and typing are the next test.
+Puma 5G64 booted from disk0s12 with the Flow 2 unplugged. The tester confirmed the Apple keyboard works. After Remote Login was restarted, SSH verified the installed executable and plist still matched 0.1.0, the Apple keyboard was present, and the I/O catalogue contained the LegacyHID Puma personality. The observed Extensions.mkext was zero bytes, so a populated rebuilt cache was not verified. Puma nevertheless booted and registered the installed personality. The demand-load and typing results are recorded below.
 
-With no manual loader run after this boot, the same-port wired reconnect caused kextd to log a load for `org.legacyhid.Flow2KeyboardPuma`. The registry showed Flow2Keyboard beneath IOUSBHIDDriver on interface 2, and the startup log recorded 127 subscriptions. Automatic loading and attachment passed. Foreground typing is pending.
+With no manual loader run after this boot, the same-port wired reconnect caused kextd to log a load for `org.legacyhid.Flow2KeyboardPuma`. The registry showed Flow2Keyboard beneath IOUSBHIDDriver on interface 2, and the startup log recorded 127 subscriptions. Automatic loading and attachment passed. The tester confirmed the Flow 2 typed `asd` exactly once in TextEdit. Post-test SSH verified Puma remained responsive and Flow2Keyboard was still attached to interface 2. The permanent installation passed its first-boot typing test.
