@@ -33,3 +33,5 @@ The tester observed no text in TextEdit. The live capture nevertheless recorded 
 The initial helper emitted user-space allocator warnings because IOHIDLib-8.3 sets the long-value size to zero without initializing the pointer. The logged scalar fields had already been populated by IOHIDLib. The helper now zeros the event before dequeue and frees the optional pointer only for a nonzero long-value size. The correction was rebuilt on the G5; this recorded sequence was taken with the earlier helper.
 
 Puma delivers the decoded keyboard elements needed for the tested keys. No keyboard service appeared beneath interface 2, and the physical test produced no foreground text. Together the evidence supports investigating a Puma-specific keyboard event service for interface 2.
+
+A separate [Puma build and no-load verification](../../Documentation/PumaCandidate.md) is ready for an approved temporary test.
