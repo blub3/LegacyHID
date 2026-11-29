@@ -46,7 +46,7 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 
 | Check | Procedure | Result |
 | --- | --- | --- |
-| Command | Select all, copy and paste in a scratch TextEdit document using the Flow 2 | Pending |
+| Command | Select all, copy and paste in a scratch TextEdit document using the Flow 2 | Passed. Command+A selected the line and Command+C followed by Command+V produced two lines of `command test`. |
 | Option | Compare Option+Left word movement in TextEdit against the Apple keyboard | Pending |
 | Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | Pending |
 | German layout | Compare Y/Z, umlauts, ß and the ISO extra key if present with German input selected | Pending |
@@ -55,7 +55,7 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 
 Keep the extension temporary during these tests. Record the KEXT state before and after unplug. If Jaguar drops the temporary module while the device is absent, record that separately from an attachment failure.
 
-The tester reported that the extended key checks looked fine overall, but the steps were mixed up and no per-key outputs were supplied. Command, Option, function-row and German-layout results remain individually unverified. Before the detach test, SSH confirmed Jaguar remained responsive with 0.1.3 attached to interface 2.
+The tester reported that the extended key checks looked fine overall, but the steps were mixed up and no per-key outputs were supplied. The table records the individual follow-up results. Before the detach test, SSH confirmed Jaguar remained responsive with 0.1.3 attached to interface 2.
 
 The reconnect log at 16:54:14 contained a kextd lookup failure for `org.legacyhid.Flow2Keyboard`. Jaguar XNU-344 calls OSMetaClass::considerUnloads when the IOKit registry root becomes quiet. The delayed scan defaults to 60 seconds and destroys modules with zero references and no remaining class instances. The observed detach, disappearance from kextstat without reboot, and failed lookup on reconnect are consistent with this automatic unload path. The exact unload time was not captured. The development bundle lived in a temporary directory, and kextd could not locate it by identifier after unload.
 
