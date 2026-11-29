@@ -23,3 +23,7 @@ The disconnected baseline had no Flow 2 or corresponding interface subtree. Afte
 Puma published 248 keyboard-page input element entries on interface 2, the same count as the Jaguar baseline. The entries include A (usage 4, cookie 881), D (usage 7, cookie 884), S (usage 22, cookie 899), and Left Shift (usage 225, cookies 870 and 1102). Each of these entries reports a one-bit `Size` on Puma. The corresponding Jaguar entries have different cookies and also expose `ReportSize`. Neither capture publishes report IDs for these entries. The filtered USB/HID system log excerpt was unchanged between captures.
 
 The enumeration, attachment and lack of an interface 2 keyboard service match the original Jaguar observations. This capture shows descriptor-derived elements. It does not establish that Puma processes physical key reports successfully. A controlled user-space element capture with a Puma-compatible observer can answer that before any driver changes.
+
+## Live capture setup
+
+The shared-mode capture helper was compiled on the G5 as a PPC executable with a 10.1 deployment target and the 10.3.9 SDK. The first build could not start because Puma's IOKit does not export `kIOMasterPortDefault`. The updated helper obtains the port with `IOMasterPort`. On Puma 5G64 it successfully queued seven selected elements from interface 2 and began a 180-second capture. This verifies that element subscription works. The event result depends on the controlled key sequence.

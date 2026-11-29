@@ -2,6 +2,7 @@
 #include <CoreFoundation/CoreFoundation.h>
 #include <IOKit/IOCFPlugIn.h>
 #include <IOKit/hid/IOHIDLib.h>
+#include <mach/mach.h>
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
@@ -117,6 +118,8 @@ static int start(io_service_t service, struct stream *s)
 int main(void)
 {
     struct stream streams[INTERFACES];
+    mach_port_t master;
+    kern_return_t match;
     io_iterator_t iterator;
     io_service_t service;
     time_t end;
@@ -126,8 +129,11 @@ int main(void)
     memset(&zero, 0, sizeof(zero));
     memset(streams, 0, sizeof(streams));
     setvbuf(stdout, NULL, _IOLBF, 0);
-    if (IOServiceGetMatchingServices(kIOMasterPortDefault, IOServiceMatching("IOUSBHIDDriver"),
-                                    &iterator))
+    if (IOMasterPort(MACH_PORT_NULL, &master))
+        return 1;
+    match = IOServiceGetMatchingServices(master, IOServiceMatching("IOUSBHIDDriver"), &iterator);
+    mach_port_deallocate(mach_task_self(), master);
+    if (match)
         return 1;
     while ((service = IOIteratorNext(iterator))) {
         int index = interface_number(service);
