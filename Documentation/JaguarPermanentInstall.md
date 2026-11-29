@@ -1,6 +1,6 @@
 # Permanent LegacyHID 0.1.3 installation on Jaguar
 
-**Status: plan only.** On the Cube, Jaguar 10.2 build 6C115 is on `/dev/disk0s13`, HFS+, volume **Mac OS X 10.2**. The current LegacyHID 0.1.3 load is temporary. The two existing extension caches are `/System/Library/Extensions.mkext` and `/System/Library/Extensions.kextcache`. There is no `/System/Library/Caches/com.apple.kernelcaches` directory on the observed Jaguar volume.
+**Status: installed and verified on disk. First boot after installation is pending.** On the Cube, Jaguar 10.2 build 6C115 is on `/dev/disk0s13`, HFS+, volume **Mac OS X 10.2**. The temporary load ended during the Tiger recovery rehearsal. The two existing extension caches are `/System/Library/Extensions.mkext` and `/System/Library/Extensions.kextcache`. There is no `/System/Library/Caches/com.apple.kernelcaches` directory on the observed Jaguar volume.
 
 The installed destination would be `/System/Library/Extensions/Flow2Keyboard.kext`. Its ID is `org.legacyhid.Flow2Keyboard`. Use the tested Jaguar 6C115 build with the following MD5 digests. The standalone bundle requires no replacement of AppleUSBKeyboard, IOUSBFamily, IOHIDFamily or IOHIDSystem.
 
@@ -65,3 +65,7 @@ On 29 November 2026 the Cube was running Jaguar 6C115 from disk0s13. The permane
 ## Tiger recovery rehearsal completed
 
 Tiger 10.4.11 build 8S165 booted from disk0s11 with the Apple keyboard. SSH confirmed Jaguar 6C115 mounted at `/Volumes/Mac OS X 10.2` from disk0s13 and Backups mounted from disk1s16. A disposable file under Jaguar's `private/var/tmp` was written, read back and removed from Tiger. The archive on Backups matched the recorded MD5 and listed both original cache files. No permanent bundle was present on Jaguar. This rehearsal tested booting, mount access and backup availability. It did not execute rollback or modify Jaguar's extension directories or caches.
+
+## Permanent bundle verified before restart
+
+On 29 November 2026, SSH verified the installed 0.1.3 bundle on Jaguar 6C115 (disk0s13). The executable and plist matched the tested digests. Every installed directory and the PPC Mach-O executable had mode 0755, the plist had mode 0644, and all five entries were root:wheel. The Extensions directory was newer than both cache files, marking them stale. The verified cache backup remained accessible. The Apple keyboard was present, the Flow 2 was unplugged, and LegacyHID was unloaded. Boot and demand matching remain to be tested.
