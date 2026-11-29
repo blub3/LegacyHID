@@ -41,3 +41,7 @@ A separate [Puma build and no-load verification](../../Documentation/PumaCandida
 The approved temporary load was performed on Mac OS X 10.1 build 5G64 with the Flow 2 unplugged. The loader and privileged module snapshot confirmed Puma 0.1.0 loaded from a temporary directory. After wired reconnect on the same port, Puma remained responsive, and its log reported four element roots, 127 subscriptions, and a successful keyboard service start on interface 2.
 
 In TextEdit, the tester observed `asd` from A, S and D, and `A` from Left Shift+A. The three-key chord stopped typing when released. No missing or duplicated letters were reported. After the test, SSH confirmed Puma was responsive and Flow2Keyboard still appeared beneath the stock IOUSBHIDDriver on interface 2. SSH verified attachment, and the tester observed foreground text. The test does not cover permanent loading, detach and reconnect, other layouts, or consumer controls.
+
+## Extended temporary 0.1.0 tests
+
+- **Command passed.** On Puma 5G64 with temporary 0.1.0 attached to interface 2, the tester used the Flow 2 in TextEdit. Command+A selected the line, and Command+C and Command+V produced two lines of `command test`.
