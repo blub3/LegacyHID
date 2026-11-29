@@ -61,3 +61,7 @@ If Jaguar still boots and you want to revert, use the same Tiger rollback path. 
 ## Pre-install backup completed
 
 On 29 November 2026 the Cube was running Jaguar 6C115 from disk0s13. The permanent destination was empty and the stock dependencies matched the plan. Both caches were archived to `/Volumes/Backups/LegacyHID-6C115-20261129.iuP9Yc/jaguar-cache-backup.tar`. The tar entries preserve original root:wheel ownership, modes and timestamps. Extracted copies in the backup directory compared byte for byte with the live Jaguar cache files. A private workstation copy matched the backup archive MD5 `164fef38d6cf9107d9e8e71848eb9565`. The next gate is the live Tiger recovery boot and a check that Tiger can mount Jaguar read/write.
+
+## Tiger recovery rehearsal completed
+
+Tiger 10.4.11 build 8S165 booted from disk0s11 with the Apple keyboard. SSH confirmed Jaguar 6C115 mounted at `/Volumes/Mac OS X 10.2` from disk0s13 and Backups mounted from disk1s16. A disposable file under Jaguar's `private/var/tmp` was written, read back and removed from Tiger. The archive on Backups matched the recorded MD5 and listed both original cache files. No permanent bundle was present on Jaguar. This rehearsal tested booting, mount access and backup availability. It did not execute rollback or modify Jaguar's extension directories or caches.
