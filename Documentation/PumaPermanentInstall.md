@@ -55,4 +55,8 @@ Boot Puma with the Flow 2 unplugged. Puma's BootX can scan the stock Extensions 
 
 ## Pre-install backup completed
 
-On 29 November 2026, Puma 5G64 was running from disk0s12. The permanent destination was empty. The original `Extensions.mkext` was archived to `/Volumes/Backups/LegacyHID-Puma-5G64-20261129-222723-878/puma-cache-backup.tar` on disk1s16. The extracted file matched the live cache byte for byte and the archive preserved the original root:wheel ownership, mode and timestamp. A private workstation copy matched the archive MD5 `7ce7ec991bf807d6f1d79e025f7e0d41`. Tiger's live recovery check is pending. Neither Puma nor Jaguar system extension directories were changed.
+On 29 November 2026, Puma 5G64 was running from disk0s12. The permanent destination was empty. The original `Extensions.mkext` was archived to `/Volumes/Backups/LegacyHID-Puma-5G64-20261129-222723-878/puma-cache-backup.tar` on disk1s16. The extracted file matched the live cache byte for byte and the archive preserved the original root:wheel ownership, mode and timestamp. A private workstation copy matched the archive MD5 `7ce7ec991bf807d6f1d79e025f7e0d41`. Tiger's live recovery check passed as recorded below. Neither Puma nor Jaguar system extension directories were changed.
+
+## Tiger recovery rehearsal completed
+
+Tiger 10.4.11 build 8S165 booted from disk0s11. SSH confirmed the Puma 5G64 partition disk0s12 was mounted at `/Volumes/Mac OS X 10.1` and Backups was mounted from disk1s16. A disposable file under Puma's `private/var/tmp` was written, read back and removed from Tiger. The Puma cache archive on Backups matched the recorded MD5 and contained the original Extensions.mkext. The permanent Puma destination remained empty. The rehearsal did not execute rollback or write to either system extension directory.
