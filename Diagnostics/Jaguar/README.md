@@ -56,3 +56,9 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 Keep the extension temporary during these tests. Record the KEXT state before and after unplug. If Jaguar drops the temporary module while the device is absent, record that separately from an attachment failure.
 
 The tester reported that the extended key checks looked fine overall, but the steps were mixed up and no per-key outputs were supplied. Command, Option, function-row and German-layout results remain individually unverified. Before the detach test, SSH confirmed Jaguar remained responsive with 0.1.3 attached to interface 2.
+
+The reconnect log at 16:54:14 contained a kextd lookup failure for `org.legacyhid.Flow2Keyboard`. Jaguar XNU-344 calls OSMetaClass::considerUnloads after IOKit termination processing. The delayed scan defaults to 60 seconds and destroys modules with zero references and no remaining class instances. The observed detach, disappearance from kextstat without reboot, and failed lookup on reconnect are consistent with this automatic unload path. The exact unload time was not captured. The development bundle lived in a temporary directory, and kextd could not locate it by identifier after unload.
+
+The temporary retest will reconnect within five seconds after a verified detach and record the module index and address, USB enumeration, and presence of the Flow2Keyboard service. The timed interval tests reattachment of an in-memory module. The previous delayed reconnect already showed that a temporary module can become unavailable to kextd. No permanent installation is needed for this retest.
+
+[Jaguar IOKit termination processing](https://github.com/apple-oss-distributions/xnu/blob/xnu-344/iokit/Kernel/IOService.cpp#L2827) and [delayed module unload scan](https://github.com/apple-oss-distributions/xnu/blob/xnu-344/libkern/c%2B%2B/OSMetaClass.cpp#L554).
