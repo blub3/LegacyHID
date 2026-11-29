@@ -15,5 +15,5 @@ static kern_return_t stopModule(kmod_info_t *info, void *data)
 }
 
 extern "C" {
-KMOD_EXPLICIT_DECL(org.legacyhid.Flow2Keyboard, "0.1.2", startModule, stopModule)
+KMOD_EXPLICIT_DECL(org.legacyhid.Flow2Keyboard, "0.1.3", startModule, stopModule)
 }

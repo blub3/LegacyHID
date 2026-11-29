@@ -5,6 +5,7 @@
 #include <IOKit/IOWorkLoop.h>
 #include <IOKit/hidsystem/IOHIKeyboard.h>
 #include "IOHIDDevice.h"
+#include "IOHIDElement.h"
 #include "IOHIDEventQueue.h"
 #include "IOHIDLibUserClient.h"
 #include "AppleKeymap.inc"
@@ -68,27 +69,40 @@ static UInt32 propertyNumber(const OSObject *object)
     return number ? number->unsigned32BitValue() : 0xffffffff;
 }
 
+// Jaguar exposes these fields to subclasses but supplies no public getters.
+class JaguarElementFields : public IOHIDElement {
+public:
+    static bool keyboardUsage(const IOHIDElement *element, UInt32 &usage)
+    {
+        if (element->*&JaguarElementFields::_usagePage != 7 ||
+            element->*&JaguarElementFields::_reportBits != 1)
+            return false;
+        const UInt32 minimum = element->*&JaguarElementFields::_usageMin;
+        const UInt32 maximum = element->*&JaguarElementFields::_usageMax;
+        usage = minimum == maximum ? minimum : minimum + element->getRangeIndex();
+        return usage < 256;
+    }
+};
+
 void Flow2Keyboard::subscribe(const OSArray *elements)
 {
     if (!elements)
         return;
     for (unsigned i = 0; i < elements->getCount(); ++i) {
-        OSDictionary *item = OSDynamicCast(OSDictionary, elements->getObject(i));
-        if (!item)
+        IOHIDElement *element = OSDynamicCast(IOHIDElement, elements->getObject(i));
+        if (!element)
             continue;
-        timerAttached = true;
-    subscribe(OSDynamicCast(OSArray, item->getObject("Elements")));
-        UInt32 type = propertyNumber(item->getObject("Type"));
-        UInt32 cookie = propertyNumber(item->getObject("ElementCookie"));
-        UInt32 usage = propertyNumber(item->getObject("Usage"));
-        if (type < 1 || type > 4 || cookie >= sizeof(codes) ||
-            propertyNumber(item->getObject("UsagePage")) != 7 || usage >= 256 ||
-            propertyNumber(item->getObject("ReportSize")) != 1)
+        subscribe(element->getChildArray());
+        IOHIDElementType type = element->getElementType();
+        UInt32 cookie = (UInt32)element->getElementCookie();
+        UInt32 usage;
+        if (type < kIOHIDElementTypeInput_Misc || type > kIOHIDElementTypeInput_ScanCodes ||
+            cookie >= sizeof(codes) || !JaguarElementFields::keyboardUsage(element, usage))
             continue;
         UInt8 code = def_usb_2_adb_keymap[usage];
         if (code < 128 && (code != 0 || usage == 4) &&
             codes[cookie] == 0xff &&
-            hid->startEventDelivery(queue, (IOHIDElementCookie)cookie) == kIOReturnSuccess) {
+            hid->startEventDelivery(queue, element->getElementCookie()) == kIOReturnSuccess) {
             codes[cookie] = code;
             ++subscriptions;
         }
@@ -99,12 +113,17 @@ bool Flow2Keyboard::start(IOService *provider)
 {
     IORegistryEntry *usb = provider->getParentEntry(gIOServicePlane);
     if (!usb || propertyNumber(usb->getProperty("idVendor")) != 0x388d ||
-        propertyNumber(usb->getProperty("idProduct")) != 0x0023 ||
-        propertyNumber(usb->getProperty("bInterfaceNumber")) != 2)
+        propertyNumber(usb->getProperty("idProduct")) != 0x0023)
+        return false;
+    UInt32 interfaceNumber = propertyNumber(usb->getProperty("bInterfaceNumber"));
+    IOLog("LegacyHID: startup candidate on Flow 2 interface %lu\n", interfaceNumber);
+    if (interfaceNumber != 2)
         return false;
     hid = OSDynamicCast(IOHIDDevice, provider);
-    if (!hid)
+    if (!hid) {
+        IOLog("LegacyHID: interface 2 provider is not an IOHIDDevice\n");
         return false;
+    }
 
     queue = IOHIDEventQueue::withEntries(256, sizeof(IOHIDElementValue));
     if (queue) {
@@ -112,21 +131,33 @@ bool Flow2Keyboard::start(IOService *provider)
         if (memory)
             mapping = memory->map();
     }
+    if (!mapping) {
+        IOLog("LegacyHID: could not map the interface 2 event queue\n");
+        cleanup();
+        return false;
+    }
     loop = IOWorkLoop::workLoop();
     timer = IOTimerEventSource::timerEventSource(this, tick);
-    if (!mapping || !loop || !timer || loop->addEventSource(timer) != kIOReturnSuccess) {
+    if (!loop || !timer || loop->addEventSource(timer) != kIOReturnSuccess) {
+        IOLog("LegacyHID: could not attach the interface 2 timer\n");
         cleanup();
         return false;
     }
     timerAttached = true;
-    subscribe(OSDynamicCast(OSArray, provider->getProperty("Elements")));
-    if (!subscriptions || !super::start(provider)) {
+    const OSArray *elements = OSDynamicCast(OSArray, provider->getProperty("Elements"));
+    subscribe(elements);
+    IOLog("LegacyHID: interface 2 element roots=%u subscribed=%u\n",
+          elements ? elements->getCount() : 0, subscriptions);
+    if (!subscriptions) {
         cleanup();
         return false;
     }
-#ifdef LEGACYHID_DEBUG
-    IOLog("LegacyHID: Flow 2 interface 2, subscribed to %u keyboard elements\n", subscriptions);
-#endif
+    if (!super::start(provider)) {
+        IOLog("LegacyHID: IOHIKeyboard startup failed on interface 2\n");
+        cleanup();
+        return false;
+    }
+    IOLog("LegacyHID: keyboard service started on interface 2\n");
     active = true;
     queue->start();
     timer->setTimeoutMS(5);
