@@ -39,3 +39,18 @@ On reconnect, the Flow 2 enumerated and Jaguar stayed responsive, with 0.1.2 sti
 On 29 November 2026, the Cube running Jaguar 10.2 build 6C115 started the temporary 0.1.3 KEXT with the Flow 2 unplugged. After a wired reconnect, the startup log recorded four HID element roots and 127 subscriptions on interface 2. The registry showed Flow2Keyboard below the stock IOUSBHIDDriver and an IOHIDSystem child. Interface 0 continued to show AppleUSBKeyboard.
 
 Using the Flow 2 in an empty text document, the tester observed `asd` for individual A, S and D taps and `A` for Left Shift+A. The A+S+D chord stopped typing after release. No missing or duplicated letters were reported. SSH confirmed Jaguar remained responsive and 0.1.3 was still attached after the test. SSH verified driver and system state, while the tester observed the foreground text. Consumer controls, German layout, cold boot, detach after startup, sleep/wake and other untested inputs remain open.
+
+## Candidate 0.1.3 extended tests
+
+Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was loaded and Flow2Keyboard was attached on the Flow 2's interface 2 with the Apple keyboard connected.
+
+| Check | Procedure | Result |
+| --- | --- | --- |
+| Command | Select all, copy and paste in a scratch TextEdit document using the Flow 2 | Pending |
+| Option | Compare Option+Left word movement in TextEdit against the Apple keyboard | Pending |
+| Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | Pending |
+| German layout | Compare Y/Z, umlauts, ß and the ISO extra key if present with German input selected | Pending |
+| Unplug | Verify the Flow 2 and legacy keyboard service leave the registry and the Apple keyboard remains usable | Pending |
+| Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | Pending |
+
+Keep the extension temporary during these tests. Record the KEXT state before and after unplug. If Jaguar drops the temporary module while the device is absent, record that separately from an attachment failure.
