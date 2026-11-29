@@ -51,7 +51,7 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 | Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | Pending |
 | German layout | Compare Y/Z, umlauts, ß and the ISO extra key if present with German input selected | Pending |
 | Unplug | Verify the Flow 2 and legacy keyboard service leave the registry and the Apple keyboard remains usable | Passed. SSH verified both entries disappeared and 0.1.3 was still loaded. The tester confirmed the Apple keyboard typed in TextEdit. |
-| Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | Pending |
+| Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | USB enumeration passed. At the reconnect check, 0.1.3 was no longer loaded and interface 2 had only the stock HID driver. Jaguar remained responsive without a reboot. Reattachment and repeat typing were not verified. |
 
 Keep the extension temporary during these tests. Record the KEXT state before and after unplug. If Jaguar drops the temporary module while the device is absent, record that separately from an attachment failure.
 
