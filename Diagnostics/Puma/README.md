@@ -1,6 +1,16 @@
 # Puma baseline
 
-The exact running build, installed USB driver and Flow 2 attachment are pending. The previous Cube inventory identified a separate **Mac OS X 10.1** startup volume. The Jaguar SSH name did not resolve at the start of Puma work, and the previously observed address refused port 22. The offline Puma build was therefore not inspected over SSH.
+SSH captured the unplugged baseline with the Puma-specific host key. The Cube (`PowerMac5,1`) ran Mac OS X 10.1 build `5G64`, Darwin 1.4, XNU 201 PPC, from disk0s12 with 20,391,496 KiB free. The Apple keyboard appeared in the USB registry. The Flow 2 was absent. Puma supplies `/usr/sbin/kmodstat`; it requires root on this installation, so the unprivileged capture could not enumerate loaded modules.
+
+| Installed bundle | Version |
+| --- | --- |
+| IOUSBFamily | 1.8.4 |
+| IOHIDFamily | 1.1 |
+| AppleUSBComposite | 1.8.4 |
+| AppleUSBKeyboard | 1.8.4 |
+| IOUSBHIDDriver | 1.8.3 |
+
+Installed bundle dependencies are present in the raw capture. The running system matches the Apple 10.1 source manifest for XNU-201 and IOHIDFamily-8.3.
 
 Start with the known-good Apple keyboard and the Flow 2 USB cable detached. After identifying the running Puma build and verifying its SSH identity, capture the disconnected state with `Scripts/collect-diagnostics.sh`. Repeat after connecting the Flow 2 in wired mode on the same port used in Jaguar. Check configuration, all HID interfaces, their driver attachments and relevant log changes. If interface 2 is present, test whether it publishes keyboard elements and whether a Puma-compatible observer sees the actual key events. This distinguishes missing USB/HID input from the missing keyboard service seen on Jaguar.
 

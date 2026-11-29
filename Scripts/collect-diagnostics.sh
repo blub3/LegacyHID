@@ -41,7 +41,11 @@ done
 for path in /Developer/SDKs/* /Developer/Applications/Xcode.app /Developer/Applications/Project\ Builder.app /Developer/Applications/Utilities/*USB* /Developer/Applications/Utilities/*/*USB* /System/Library/Frameworks/Kernel.framework/Headers /System/Library/Frameworks/IOKit.framework/Headers; do
     [ -e "$path" ] && ls -ld "$path"
 done
-section 'Loaded kernel extensions and dependency indices' kextstat
+if command -v kextstat >/dev/null 2>&1; then
+    section 'Loaded kernel extensions and dependency indices' kextstat
+elif command -v kmodstat >/dev/null 2>&1; then
+    section 'Loaded kernel modules (may require root)' kmodstat
+fi
 for bundle in /System/Library/Extensions/IOUSBFamily.kext /System/Library/Extensions/IOHIDFamily.kext /System/Library/Extensions/AppleUSBKeyboard.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/AppleUSBKeyboard.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/*HID*.kext /System/Library/Extensions/IOUSBFamily.kext/Contents/PlugIns/*Composite*.kext; do
     for info in "$bundle/Contents/Info.plist" "$bundle/Info.plist"; do
         [ -f "$info" ] || continue
