@@ -57,3 +57,7 @@ The installed destination would be `/System/Library/Extensions/Flow2Keyboard.kex
 4. Boot Jaguar with the Flow 2 unplugged. Jaguar can rebuild its extension caches from the stock extension directory. Verify the Apple keyboard, confirm SSH access, and check that `kextstat` has no `org.legacyhid.Flow2Keyboard` entry. Revisit the verified pre-install cache copies only if Jaguar fails to rebuild its caches and the recovery diagnosis supports restoring them. Use Jaguar's cache tools for Jaguar.
 
 If Jaguar still boots and you want to revert, use the same Tiger rollback path. It avoids unloading an active keyboard KEXT in the running Jaguar kernel.
+
+## Pre-install backup completed
+
+On 29 November 2026 the Cube was running Jaguar 6C115 from disk0s13. The permanent destination was empty and the stock dependencies matched the plan. Both caches were archived to `/Volumes/Backups/LegacyHID-6C115-20261129.iuP9Yc/jaguar-cache-backup.tar`. The tar entries preserve original root:wheel ownership, modes and timestamps. Extracted copies in the backup directory compared byte for byte with the live Jaguar cache files. A private workstation copy matched the backup archive MD5 `164fef38d6cf9107d9e8e71848eb9565`. The next gate is the live Tiger recovery boot and a check that Tiger can mount Jaguar read/write.
