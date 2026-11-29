@@ -69,3 +69,7 @@ Tiger 10.4.11 build 8S165 booted from disk0s11 with the Apple keyboard. SSH conf
 ## Permanent bundle verified before restart
 
 On 29 November 2026, SSH verified the installed 0.1.3 bundle on Jaguar 6C115 (disk0s13). The executable and plist matched the tested digests. Every installed directory and the PPC Mach-O executable had mode 0755, the plist had mode 0644, and all five entries were root:wheel. The Extensions directory was newer than both cache files, marking them stale. The verified cache backup remained accessible. The Apple keyboard was present, the Flow 2 was unplugged, and LegacyHID was unloaded. Boot and demand matching remain to be tested.
+
+## First boot after installation
+
+Jaguar 6C115 booted from disk0s13 with the Flow 2 unplugged. The tester confirmed the Apple keyboard works and SSH confirmed the installed binary and plist still match 0.1.3. The I/O catalogue contained the Flow2Keyboard personality while the module was unloaded. Both cache timestamps advanced. At the time of the check, Extensions.kextcache was populated and Extensions.mkext was zero bytes. The Cube booted successfully, and demand loading remains the next test.
