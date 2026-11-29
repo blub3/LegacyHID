@@ -35,3 +35,9 @@ The initial helper emitted user-space allocator warnings because IOHIDLib-8.3 se
 Puma delivers the decoded keyboard elements needed for the tested keys. No keyboard service appeared beneath interface 2, and the physical test produced no foreground text. Together the evidence supports investigating a Puma-specific keyboard event service for interface 2.
 
 A separate [Puma build and no-load verification](../../Documentation/PumaCandidate.md) is ready for an approved temporary test.
+
+## Temporary 0.1.0 hardware test
+
+The approved temporary load was performed on Mac OS X 10.1 build 5G64 with the Flow 2 unplugged. The loader and privileged module snapshot confirmed Puma 0.1.0 loaded from a temporary directory. After wired reconnect on the same port, Puma remained responsive, and its log reported four element roots, 127 subscriptions, and a successful keyboard service start on interface 2.
+
+In TextEdit, the tester observed `asd` from A, S and D, and `A` from Left Shift+A. The three-key chord stopped typing when released. No missing or duplicated letters were reported. After the test, SSH confirmed Puma was responsive and Flow2Keyboard still appeared beneath the stock IOUSBHIDDriver on interface 2. SSH verified attachment, and the tester observed foreground text. The test does not cover permanent loading, detach and reconnect, other layouts, or consumer controls.
