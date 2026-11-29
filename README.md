@@ -4,10 +4,10 @@ LegacyHID adds wired USB keyboard support for the Lofree Flow 2 on early PowerPC
 
 ## Tested builds
 
-| System | LegacyHID build | Hardware validation |
+| Tested OS build | Direct download | Hardware validation |
 | --- | --- | --- |
-| Mac OS X 10.2 Jaguar, build `6C115` | Jaguar `0.1.3` | Power Mac G4 Cube. Installed startup, basic typing, and automatic reload after disconnect passed. |
-| Mac OS X 10.1 Puma, build `5G64` | Puma `0.1.0` | Power Mac G4 Cube. Installed startup, automatic attachment, and basic typing passed. |
+| Mac OS X 10.2 Jaguar, build `6C115` | [Jaguar 0.1.3 for 6C115](https://github.com/blub3/LegacyHID/releases/download/jaguar-v0.1.3/LegacyHID-Jaguar-6C115-0.1.3.tar.gz) | Power Mac G4 Cube. Installed startup, basic typing, and automatic reload after disconnect passed. |
+| Mac OS X 10.1 Puma, build `5G64` | [Puma 0.1.0 for 5G64](https://github.com/blub3/LegacyHID/releases/download/puma-v0.1.0/LegacyHID-Puma-5G64-0.1.0.tar.gz) | Power Mac G4 Cube. Installed startup, automatic attachment, and basic typing passed. |
 
 Temporary tests on both systems also covered Shift and key chords, Command, Option, the German layout, and unplug/reconnect. The tested function keys produced Terminal escape sequences with Fn held. This driver handles keyboard-page input. Consumer controls, sleep/wake, and other OS builds remain unverified. See the [compatibility matrix](Documentation/Compatibility.md) for test records.
 
