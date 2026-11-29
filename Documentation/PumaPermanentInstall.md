@@ -1,6 +1,6 @@
 # Permanent LegacyHID Puma 0.1.0 installation
 
-**Plan only.** The Cube runs Puma 10.1 build 5G64 from `/dev/disk0s12`, volume **Mac OS X 10.1**. LegacyHID Puma 0.1.0 is attached to interface 2 from a temporary load. The permanent destination `/System/Library/Extensions/Flow2Keyboard.kext` is empty. Jaguar is on disk0s13 and is outside this procedure.
+**Status: installed and verified on disk. First boot after installation is pending.** The Cube runs Puma 10.1 build 5G64 from `/dev/disk0s12`, volume **Mac OS X 10.1**. The temporary load ended during the Tiger recovery rehearsal. The permanent destination is `/System/Library/Extensions/Flow2Keyboard.kext`. Jaguar is on disk0s13 and is outside this procedure.
 
 Use the tested PPC build, bundle ID `org.legacyhid.Flow2KeyboardPuma`. The file MD5s are:
 
@@ -60,3 +60,7 @@ On 29 November 2026, Puma 5G64 was running from disk0s12. The permanent destinat
 ## Tiger recovery rehearsal completed
 
 Tiger 10.4.11 build 8S165 booted from disk0s11. SSH confirmed the Puma 5G64 partition disk0s12 was mounted at `/Volumes/Mac OS X 10.1` and Backups was mounted from disk1s16. A disposable file under Puma's `private/var/tmp` was written, read back and removed from Tiger. The Puma cache archive on Backups matched the recorded MD5 and contained the original Extensions.mkext. The permanent Puma destination remained empty. The rehearsal did not execute rollback or write to either system extension directory.
+
+## Permanent bundle verified before restart
+
+On 29 November 2026, SSH verified the installed 0.1.0 bundle on Puma 5G64, disk0s12. The executable and plist matched the tested MD5 digests. Directories and executable were mode 0755, the plist mode 0644, and all bundle entries were root:wheel. The Extensions directory was newer than the unchanged Extensions.mkext, marking it stale. The cache and its off-volume archive still matched their verified digests. The Apple keyboard was present and the Flow 2 was unplugged. Jaguar was outside the install scope.
