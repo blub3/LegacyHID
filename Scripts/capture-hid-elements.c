@@ -157,8 +157,11 @@ int main(void)
             unsigned pending = 0;
             if (!s->ready)
                 continue;
-            while (pending++ < 1024 && !(*s->queue)->getNextEvent(s->queue, &event, zero, 0)) {
+            while (pending++ < 1024) {
                 unsigned j;
+                memset(&event, 0, sizeof(event));
+                if ((*s->queue)->getNextEvent(s->queue, &event, zero, 0))
+                    break;
                 for (j = 0; j < s->count; ++j) {
                     const struct element *e = &s->elements[j];
                     if (e->cookie == event.elementCookie) {
@@ -167,7 +170,8 @@ int main(void)
                         break;
                     }
                 }
-                free(event.longValue);
+                if (event.longValueSize)
+                    free(event.longValue);
             }
         }
         usleep(20000);
