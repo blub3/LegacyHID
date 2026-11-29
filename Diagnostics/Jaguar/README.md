@@ -48,7 +48,7 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 | --- | --- | --- |
 | Command | Select all, copy and paste in a scratch TextEdit document using the Flow 2 | Passed. Command+A selected the line and Command+C followed by Command+V produced two lines of `command test`. |
 | Option | Check Option+Left word movement and modifier release in TextEdit | Passed. Option+Left moved to the start of `three`, then `two`. After Option release, Left moved one character. |
-| Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | Pending |
+| Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | The Apple keyboard and Flow 2 with Fn produced escape sequences. The Flow 2 without Fn produced blank output. Individual sequences were not supplied, and consumer-control actions were not verified. |
 | German layout | Compare Y/Z, umlauts, ß and the ISO extra key if present with German input selected | Pending |
 | Unplug | Verify the Flow 2 and legacy keyboard service leave the registry and the Apple keyboard remains usable | Passed. SSH verified both entries disappeared and 0.1.3 was still loaded. The tester confirmed the Apple keyboard typed in TextEdit. |
 | Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | USB enumeration passed. At the reconnect check, 0.1.3 was no longer loaded and interface 2 had only the stock HID driver. Jaguar remained responsive without a reboot. Reattachment and repeat typing were not verified. |
