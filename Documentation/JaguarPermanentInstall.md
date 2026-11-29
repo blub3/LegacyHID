@@ -73,3 +73,5 @@ On 29 November 2026, SSH verified the installed 0.1.3 bundle on Jaguar 6C115 (di
 ## First boot after installation
 
 Jaguar 6C115 booted from disk0s13 with the Flow 2 unplugged. The tester confirmed the Apple keyboard works and SSH confirmed the installed binary and plist still match 0.1.3. The I/O catalogue contained the Flow2Keyboard personality while the module was unloaded. Both cache timestamps advanced. At the time of the check, Extensions.kextcache was populated and Extensions.mkext was zero bytes. The Cube booted successfully, and demand loading remains the next test.
+
+After the first-boot check showed 0.1.3 unloaded, the tester reconnected the Flow 2 on the same port without running the temporary loader. SSH then showed 0.1.3 loaded, Flow2Keyboard attached below the stock IOUSBHIDDriver on interface 2, and a fresh startup log with 127 subscriptions. The installed bundle was available to Jaguar's extension catalogue. The logs identified the module and attachment but did not print the filesystem path used by the loader. Actual text entry on this boot still needs the tester's confirmation.
