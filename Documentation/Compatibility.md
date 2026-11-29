@@ -4,7 +4,7 @@
 | --- | --- | --- |
 | Mac OS 9 | Working | User report |
 | Mac OS X 10.1 Puma | No usable input | User report |
-| Mac OS X 10.2 Jaguar | Basic input verified with temporary LegacyHID 0.1.3 on build 6C115 | [Controlled hardware test](../Diagnostics/Jaguar/README.md#candidate-013-keyboard-test) |
+| Mac OS X 10.2 Jaguar | Basic input verified with temporary and installed LegacyHID 0.1.3 on build 6C115 | [Temporary hardware test](../Diagnostics/Jaguar/README.md#candidate-013-keyboard-test), [first boot after installation](JaguarPermanentInstall.md#first-boot-after-installation) |
 | Mac OS X 10.3 Panther | Unknown | Pending |
 | Mac OS X 10.4 Tiger | Working | User report |
 | Mac OS X 10.5 Leopard | Unknown | Pending |
