@@ -38,7 +38,7 @@ On reconnect, the Flow 2 enumerated and Jaguar stayed responsive, with 0.1.2 sti
 
 On 29 November 2026, the Cube running Jaguar 10.2 build 6C115 started the temporary 0.1.3 KEXT with the Flow 2 unplugged. After a wired reconnect, the startup log recorded four HID element roots and 127 subscriptions on interface 2. The registry showed Flow2Keyboard below the stock IOUSBHIDDriver and an IOHIDSystem child. Interface 0 continued to show AppleUSBKeyboard.
 
-Using the Flow 2 in an empty text document, the tester observed `asd` for individual A, S and D taps and `A` for Left Shift+A. The A+S+D chord stopped typing after release. No missing or duplicated letters were reported. SSH confirmed Jaguar remained responsive and 0.1.3 was still attached after the test. SSH verified driver and system state, while the tester observed the foreground text. Consumer controls, German layout, cold boot, detach after startup, sleep/wake and other untested inputs remain open.
+Using the Flow 2 in an empty text document, the tester observed `asd` for individual A, S and D taps and `A` for Left Shift+A. The A+S+D chord stopped typing after release. No missing or duplicated letters were reported. SSH confirmed Jaguar remained responsive and 0.1.3 was still attached after the test. SSH verified driver and system state, while the tester observed the foreground text. The extended results below cover the later key and detach checks. Consumer controls, cold boot and sleep/wake remain unverified.
 
 ## Candidate 0.1.3 extended tests
 
@@ -49,9 +49,9 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 | Command | Select all, copy and paste in a scratch TextEdit document using the Flow 2 | Passed. Command+A selected the line and Command+C followed by Command+V produced two lines of `command test`. |
 | Option | Check Option+Left word movement and modifier release in TextEdit | Passed. Option+Left moved to the start of `three`, then `two`. After Option release, Left moved one character. |
 | Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | The Apple keyboard and Flow 2 with Fn produced escape sequences. The Flow 2 without Fn produced blank output. Individual sequences were not supplied, and consumer-control actions were not verified. |
-| German layout | Compare Y/Z, umlauts, ß and the ISO extra key if present with German input selected | Pending |
+| German layout | Compare Y/Z, umlauts, ß and the ISO extra key with German input selected | Passed. Both the Flow 2 and the Apple keyboard typed `zyäöüß<` in TextEdit. |
 | Unplug | Verify the Flow 2 and legacy keyboard service leave the registry and the Apple keyboard remains usable | Passed. SSH verified both entries disappeared and 0.1.3 was still loaded. The tester confirmed the Apple keyboard typed in TextEdit. |
-| Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | USB enumeration passed. At the reconnect check, 0.1.3 was no longer loaded and interface 2 had only the stock HID driver. Jaguar remained responsive without a reboot. Reattachment and repeat typing were not verified. |
+| Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | Passed after a five-second disconnect while 0.1.3 remained loaded. In the earlier delayed test, Jaguar enumerated the device after the temporary module had unloaded. See the timed result below. |
 
 Keep the extension temporary during these tests. Record the KEXT state before and after unplug. If Jaguar drops the temporary module while the device is absent, record that separately from an attachment failure.
 
@@ -68,3 +68,5 @@ The temporary retest will reconnect within five seconds after a verified detach 
 Passed on Jaguar 6C115 with temporary LegacyHID 0.1.3. The tester reported `asd` before and after a five-second same-port wired disconnect, with no missing or duplicated letters. The SSH monitor recorded module 82 at `0x1b2a5000` before attachment. The post-test check showed the same module index and address with Flow2Keyboard attached to interface 2. Jaguar's system log recorded fresh starts and 127 subscriptions on interface 2 after the initial attach. The monitor did not record the brief disconnected interval during the timed cycle. The five-second interval and typed text are tester observations, corroborated by the fresh startup logs and post-test registry check.
 
 The timed retest verifies reattachment and typing while 0.1.3 stays resident. The separate delayed reconnect case remains a limitation of this temporary setup.
+
+After the German layout test, SSH confirmed 0.1.3 was still attached on interface 2. The successful load log points to a temporary bundle, and no Flow2Keyboard bundle was found in the system extension directories.
