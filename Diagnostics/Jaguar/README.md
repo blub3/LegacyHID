@@ -47,7 +47,7 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 | Check | Procedure | Result |
 | --- | --- | --- |
 | Command | Select all, copy and paste in a scratch TextEdit document using the Flow 2 | Passed. Command+A selected the line and Command+C followed by Command+V produced two lines of `command test`. |
-| Option | Compare Option+Left word movement in TextEdit against the Apple keyboard | Pending |
+| Option | Check Option+Left word movement and modifier release in TextEdit | Passed. Option+Left moved to the start of `three`, then `two`. After Option release, Left moved one character. |
 | Function row | Compare F1, F2 and F5 in a Terminal `cat -v` session with the Apple keyboard and both Fn states on the Flow 2 | Pending |
 | German layout | Compare Y/Z, umlauts, ß and the ISO extra key if present with German input selected | Pending |
 | Unplug | Verify the Flow 2 and legacy keyboard service leave the registry and the Apple keyboard remains usable | Passed. SSH verified both entries disappeared and 0.1.3 was still loaded. The tester confirmed the Apple keyboard typed in TextEdit. |
