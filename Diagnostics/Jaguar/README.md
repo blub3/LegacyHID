@@ -62,3 +62,9 @@ The reconnect log at 16:54:14 contained a kextd lookup failure for `org.legacyhi
 The temporary retest will reconnect within five seconds after a verified detach and record the module index and address, USB enumeration, and presence of the Flow2Keyboard service. The timed interval tests reattachment of an in-memory module. The previous delayed reconnect already showed that a temporary module can become unavailable to kextd. No permanent installation is needed for this retest.
 
 [Jaguar IOKit termination processing](https://github.com/apple-oss-distributions/xnu/blob/xnu-344/iokit/Kernel/IOService.cpp#L2827) and [delayed module unload scan](https://github.com/apple-oss-distributions/xnu/blob/xnu-344/libkern/c%2B%2B/OSMetaClass.cpp#L554).
+
+### Timed reconnect result
+
+Passed on Jaguar 6C115 with temporary LegacyHID 0.1.3. The tester reported `asd` before and after a five-second same-port wired disconnect, with no missing or duplicated letters. The SSH monitor recorded module 82 at `0x1b2a5000` before attachment. The post-test check showed the same module index and address with Flow2Keyboard attached to interface 2. Jaguar's system log recorded fresh starts and 127 subscriptions on interface 2 after the initial attach. The monitor did not record the brief disconnected interval during the timed cycle. The five-second interval and typed text are tester observations, corroborated by the fresh startup logs and post-test registry check.
+
+The timed retest verifies reattachment and typing while 0.1.3 stays resident. The separate delayed reconnect case remains a limitation of this temporary setup.
