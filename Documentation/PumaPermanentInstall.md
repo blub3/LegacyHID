@@ -14,7 +14,7 @@ Puma's observed extension cache is `/System/Library/Extensions.mkext` with MD5 `
 ## Before installation
 
 1. With permission to restart, use the Apple keyboard and Startup Manager (hold Option at startup) to boot **Mac OS X 10.4**. Tiger 10.4.11 build 8S165 is on disk0s11 and previously booted on this Cube. Confirm from Tiger that it mounts Puma disk0s12 read/write. Verify by writing, reading and removing a disposable file under Puma's `private/var/tmp`. Confirm Tiger can read the separate HFS+ **Backups** volume on disk1s16. Keep this procedure available off the Cube. [Apple Startup Manager instructions](https://support.apple.com/en-ca/guide/mac-help/mchlp1034/mac).
-2. In Puma, capture the live Extensions directory metadata and archive the original Extensions.mkext to a dated folder on **Backups**. Preserve archive entry ownership, mode and timestamp. Extract a verification copy into a scratch directory and compare it byte for byte against the live cache. Record the cache and archive hashes, and keep a private workstation copy. If cache state has changed since inspection, back up the current file before continuing. The backup has not yet been made.
+2. In Puma, capture the live Extensions directory metadata and archive the original Extensions.mkext to a dated folder on **Backups**. Preserve archive entry ownership, mode and timestamp. Extract a verification copy into a scratch directory and compare it byte for byte against the live cache. Record the cache and archive hashes, and keep a private workstation copy. If cache state has changed since inspection, back up the current file before continuing. The backup is recorded below.
 3. Return to Puma with the Flow 2 unplugged and the Apple keyboard connected. Verify running build 5G64 and startup partition disk0s12, the empty destination, matching bundle checksums, and the expected stock HID and USB versions. Run privileged `/usr/sbin/kmodstat` to confirm the temporary module is unloaded. Stop if these checks fail.
 
 ## Installation after approval
@@ -52,3 +52,7 @@ ROLLBACK
 ```
 
 Boot Puma with the Flow 2 unplugged. Puma's BootX can scan the stock Extensions directory and Puma can rebuild its mkext. Confirm the Apple keyboard and SSH work and that privileged kmodstat does not list the Puma LegacyHID bundle ID. If a cache restoration is needed, use the verified pre-install archive for the Puma volume and restore original metadata. Do not run Tiger's cache tool against Puma. Use the same alternate-volume rollback if Puma still boots, so an active keyboard driver need not be unloaded.
+
+## Pre-install backup completed
+
+On 29 November 2026, Puma 5G64 was running from disk0s12. The permanent destination was empty. The original `Extensions.mkext` was archived to `/Volumes/Backups/LegacyHID-Puma-5G64-20261129-222723-878/puma-cache-backup.tar` on disk1s16. The extracted file matched the live cache byte for byte and the archive preserved the original root:wheel ownership, mode and timestamp. A private workstation copy matched the archive MD5 `7ce7ec991bf807d6f1d79e025f7e0d41`. Tiger's live recovery check is pending. Neither Puma nor Jaguar system extension directories were changed.
