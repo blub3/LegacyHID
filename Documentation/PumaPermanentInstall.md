@@ -64,3 +64,7 @@ Tiger 10.4.11 build 8S165 booted from disk0s11. SSH confirmed the Puma 5G64 part
 ## Permanent bundle verified before restart
 
 On 29 November 2026, SSH verified the installed 0.1.0 bundle on Puma 5G64, disk0s12. The executable and plist matched the tested MD5 digests. Directories and executable were mode 0755, the plist mode 0644, and all bundle entries were root:wheel. The Extensions directory was newer than the unchanged Extensions.mkext, marking it stale. The cache and its off-volume archive still matched their verified digests. The Apple keyboard was present and the Flow 2 was unplugged. Jaguar was outside the install scope.
+
+## First boot after installation
+
+Puma 5G64 booted from disk0s12 with the Flow 2 unplugged. The tester confirmed the Apple keyboard works. After Remote Login was restarted, SSH verified the installed executable and plist still matched 0.1.0, the Apple keyboard was present, and the I/O catalogue contained the LegacyHID Puma personality. The observed Extensions.mkext was zero bytes, so a populated rebuilt cache was not verified. Puma nevertheless booted and registered the installed personality. Demand loading and typing are the next test.
