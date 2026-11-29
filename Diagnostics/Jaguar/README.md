@@ -54,3 +54,5 @@ Starting state verified over SSH on Jaguar 6C115. The temporary 0.1.3 module was
 | Reconnect | Verify the same-port wired device, subscriptions and interface 2 service return, then repeat basic typing | Pending |
 
 Keep the extension temporary during these tests. Record the KEXT state before and after unplug. If Jaguar drops the temporary module while the device is absent, record that separately from an attachment failure.
+
+The tester reported that the extended key checks looked fine overall, but the steps were mixed up and no per-key outputs were supplied. Command, Option, function-row and German-layout results remain individually unverified. Before the detach test, SSH confirmed Jaguar remained responsive with 0.1.3 attached to interface 2.
