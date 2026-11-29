@@ -33,3 +33,9 @@ The G5's cplus_start.o originally branches to a far-call trampoline and carries 
 Jaguar 6C115 loaded and started Flow2Keyboard 0.1.2 from a temporary directory. The loader submitted its matching personality, kextstat listed the module and its two HID dependencies, and SSH remained responsive. The Flow 2 was absent from the USB registry for this startup check. This verifies module initialization only. Attachment and input require the subsequent reconnect test.
 
 On reconnect, the Flow 2 enumerated and Jaguar stayed responsive, with 0.1.2 still listed in kextstat. Interface 2 showed IOUSBHIDDriver and its stock child service. No Flow2Keyboard service appeared. The key test was held because attachment was not verified.
+
+## Candidate 0.1.3 keyboard test
+
+On 29 November 2026, the Cube running Jaguar 10.2 build 6C115 started the temporary 0.1.3 KEXT with the Flow 2 unplugged. After a wired reconnect, the startup log recorded four HID element roots and 127 subscriptions on interface 2. The registry showed Flow2Keyboard below the stock IOUSBHIDDriver and an IOHIDSystem child. Interface 0 continued to show AppleUSBKeyboard.
+
+Using the Flow 2 in an empty text document, the tester observed `asd` for individual A, S and D taps and `A` for Left Shift+A. The A+S+D chord stopped typing after release. No missing or duplicated letters were reported. SSH confirmed Jaguar remained responsive and 0.1.3 was still attached after the test. SSH verified driver and system state, while the tester observed the foreground text. Consumer controls, German layout, cold boot, detach after startup, sleep/wake and other untested inputs remain open.
